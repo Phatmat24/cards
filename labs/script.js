@@ -49,7 +49,7 @@
   if (reduce) $$("video").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
 
   /* Rotating hero word */
-  var words = ["the way you do.", "for your people.", "without jargon.", "in harmony."];
+  var words = ["The Way You Do.", "For Your People.", "Without Jargon.", "In Harmony."];
   var rot = $("#rot"), wi = 0;
   if (!reduce) setInterval(function () {
     rot.classList.add("out");

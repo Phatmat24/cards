@@ -66,7 +66,7 @@ p { margin: 0; }
 .waves { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .hero-in { text-align: center; position: relative; }
 .eyebrow { font-family: var(--head); text-transform: uppercase; letter-spacing: .28em; font-size: 13px; color: var(--sky); margin-bottom: 26px; }
-.hero-h { font-size: clamp(44px, 8.4vw, 116px); font-weight: 600; letter-spacing: -.04em; line-height: .98; }
+.hero-h { font-size: clamp(44px, 7.4vw, 104px); font-weight: 600; letter-spacing: -.04em; line-height: .98; }
 .rot { display: block; white-space: nowrap; height: 1.05em; overflow: hidden; position: relative; }
 .rot-word { display: inline-block; background: linear-gradient(90deg, #fff 0%, var(--sky) 45%, var(--azure) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; transition: transform .6s var(--ease), opacity .6s var(--ease); padding-bottom: .06em; }
 .rot-word.out { transform: translateY(-100%); opacity: 0; }
@@ -90,7 +90,7 @@ p { margin: 0; }
 
 /* Marquee */
 .marquee { background: var(--azure); color: #fff; overflow: hidden; padding: 18px 0; transform: rotate(-1.2deg) scale(1.03); margin: -14px 0; position: relative; z-index: 2; box-shadow: 0 20px 50px -20px rgba(22,141,226,.6); }
-.marquee-track { display: flex; gap: 32px; width: max-content; animation: marq 38s linear infinite; font-family: var(--head); font-size: clamp(20px, 2.4vw, 30px); font-weight: 600; white-space: nowrap; align-items: center; }
+.marquee-track { text-transform: uppercase; letter-spacing: .04em; display: flex; gap: 32px; width: max-content; animation: marq 38s linear infinite; font-family: var(--head); font-size: clamp(20px, 2.4vw, 30px); font-weight: 600; white-space: nowrap; align-items: center; }
 .marquee b { font-weight: 400; opacity: .6; font-size: .7em; }
 @keyframes marq { to { transform: translateX(-50%); } }
 
