@@ -135,6 +135,29 @@
   }, 5000);
   if (reduce) l3.classList.add("show");
 
+  /* Reels: play on view + karaoke-style captions */
+  var phones = $$(".phone");
+  var pio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var v = $("video", e.target); e.isIntersecting ? play(v) : v.pause(); });
+  }, { threshold: .2 });
+  phones.forEach(function (ph, k) {
+    pio.observe(ph);
+    var cap = $(".cap", ph), lines = cap.getAttribute("data-caps").split("|"), li = 0, wi = 0, words = [];
+    function setLine() {
+      cap.innerHTML = lines[li].split(" ").map(function (w) { return '<span class="cw">' + w + "</span>"; }).join(" ");
+      words = $$(".cw", cap); wi = 0;
+    }
+    setLine();
+    if (reduce) { words.forEach(function (w) { w.classList.add("done"); }); return; }
+    setTimeout(function () {
+      setInterval(function () {
+        if (wi > 0) { words[wi - 1].classList.toggle("on", false); words[wi - 1].classList.add("done"); }
+        if (wi < words.length) { words[wi].classList.add("on"); wi++; }
+        else { li = (li + 1) % lines.length; setLine(); }
+      }, 380);
+    }, k * 500);
+  });
+
   /* Count-up stats */
   var cio = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
