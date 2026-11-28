@@ -171,13 +171,12 @@
       row.addEventListener("mouseenter", function () {
         var src = row.getAttribute("data-video");
         if (src !== cur) { cur = src; pv.src = src; }
-        peek.classList.toggle("tall", row.hasAttribute("data-tall"));
         var p = pv.play(); if (p) p.catch(function () {});
         peek.classList.add("on");
       });
       row.addEventListener("mouseleave", function () { peek.classList.remove("on"); pv.pause(); });
     });
-    window.addEventListener("mousemove", function (e) { tx = e.clientX + 30; ty = e.clientY - (peek.classList.contains("tall") ? 200 : 110); }, { passive: true });
+    window.addEventListener("mousemove", function (e) { tx = e.clientX + 30; ty = e.clientY - 110; }, { passive: true });
   }
 
   /* Hero parallax */

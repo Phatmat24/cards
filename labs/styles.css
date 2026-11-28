@@ -163,8 +163,6 @@ p { margin: 0; }
 .ticks { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 14px; }
 .ticks li { position: relative; padding-left: 36px; color: var(--text); font-size: 17px; }
 .ticks li::before { content: ""; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: #e1effc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23168DE2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat; }
-.peek.tall { width: 220px; aspect-ratio: 9/16; }
-.peek.tall video { object-position: center; }
 
 /* Approach: horizontal scroll */
 .approach { background: var(--ink); }
@@ -270,7 +268,6 @@ legend { font-size: 14px; color: rgba(232,241,251,.75); margin-bottom: 10px; pad
   .split-row, .split-row.flip { grid-template-columns: 1fr; gap: 36px; padding: 50px 0; }
   .split-row.flip .split-vid { order: 0; }
   .split-vid { max-width: 300px; }
-  .svc-thumb.tall { aspect-ratio: 9/16; width: min(240px, 70%); }
   .sister-in { padding: 48px 28px; }
 }
 @media (max-width: 560px) {
