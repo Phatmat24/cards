@@ -164,21 +164,6 @@
     bar.style.transform = "scaleX(" + p + ")";
   }
 
-  /* Hover video peek on services */
-  var peek = $("#peek"), pv = $("video", peek), px = 0, py = 0, tx = 0, ty = 0, cur = "";
-  if (finePointer && !reduce) {
-    $$(".svc").forEach(function (row) {
-      row.addEventListener("mouseenter", function () {
-        var src = row.getAttribute("data-video");
-        if (src !== cur) { cur = src; pv.src = src; }
-        var p = pv.play(); if (p) p.catch(function () {});
-        peek.classList.add("on");
-      });
-      row.addEventListener("mouseleave", function () { peek.classList.remove("on"); pv.pause(); });
-    });
-    window.addEventListener("mousemove", function (e) { tx = e.clientX + 30; ty = e.clientY - 110; }, { passive: true });
-  }
-
   /* Hero parallax */
   var heroIn = $(".hero-in"), heroVid = $(".hero-video");
   function parallax() {
@@ -194,10 +179,6 @@
   function frame(now) {
     if (inView(wc)) drawWaves(now);
     if (inView(dc)) drawDuo(now);
-    if (peek.classList.contains("on")) {
-      px += (tx - px) * .15; py += (ty - py) * .15;
-      peek.style.left = px + "px"; peek.style.top = py + "px";
-    }
     requestAnimationFrame(frame);
   }
   function onScroll() { navState(); lightWords(); hScroll(); if (!reduce) parallax(); }
