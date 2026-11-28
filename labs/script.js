@@ -138,7 +138,7 @@
 
   /* Word-by-word light-up */
   var say = $("#say");
-  var hl = { "people,": 1, "harmony.": 1, "judgment,": 1, "busywork.": 1 };
+  var hl = { "people,": 1, "harmony.": 1, "judgment,": 1, "busywork.": 1, "AI": 1 };
   say.innerHTML = say.textContent.trim().split(/\s+/).map(function (w) {
     return '<span class="w' + (hl[w] ? " hl" : "") + '">' + w + "</span>";
   }).join(" ");
