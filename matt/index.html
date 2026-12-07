@@ -2487,7 +2487,7 @@ if (CONFIG.website) rows.push(["Web", CONFIG.website, CONFIG.website.replace(/^h
 $("#rows").innerHTML = rows.map(([l, h, t]) => `<a href="${esc(h)}"><span>${esc(l)}</span>${esc(t)}</a>`).join("");
 
 /* vCard for the offline QR */
-const vcard = ["BEGIN:VCARD","VERSION:3.0",`N:${CONFIG.last};${CONFIG.first};;;`,`FN:${full}`,`ORG:${CONFIG.company}`,`TEL;TYPE=CELL:${tel}`,`EMAIL:${CONFIG.email}`,`URL:${CONFIG.cardUrl}`,"END:VCARD"].join("\n");
+const vcard = ["BEGIN:VCARD","VERSION:3.0",`N:${CONFIG.last};${CONFIG.first};;;`,`FN:${full}`,`ORG:${CONFIG.company}`,`TEL;TYPE=CELL:${tel}`,`EMAIL:${CONFIG.email}`,`URL:${CONFIG.cardUrl.split("#")[0]}#connect`,"END:VCARD"].join("\n");
 
 /* screens: the plain link ALWAYS opens screen 1 (owner's shortcut never needs re-adding).
    Only the QR code adds #connect, which opens screen 2 on the other person's phone. */
