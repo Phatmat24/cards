@@ -2489,16 +2489,18 @@ $("#rows").innerHTML = rows.map(([l, h, t]) => `<a href="${esc(h)}"><span>${esc(
 /* vCard for the offline QR */
 const vcard = ["BEGIN:VCARD","VERSION:3.0",`N:${CONFIG.last};${CONFIG.first};;;`,`FN:${full}`,`ORG:${CONFIG.company}`,`TEL;TYPE=CELL:${tel}`,`EMAIL:${CONFIG.email}`,`URL:${CONFIG.cardUrl}`,"END:VCARD"].join("\n");
 
-/* screens: phone shortcut (home-screen app) or #card → screen 1; everyone else → screen 2 */
-const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+/* screens: the plain link ALWAYS opens screen 1 (owner's shortcut never needs re-adding).
+   Only the QR code adds #connect, which opens screen 2 on the other person's phone. */
+const connectUrl = CONFIG.cardUrl.split("#")[0] + "#connect";
 function route() {
-  const card = location.hash === "#card" || (standalone && location.hash !== "#connect");
+  const card = location.hash !== "#connect";
   $("#s-card").classList.toggle("on", card);
   $("#s-connect").classList.toggle("on", !card);
   scrollTo(0, 0);
 }
 addEventListener("hashchange", route); route();
-$("#showQR").addEventListener("click", () => { location.hash = "card"; });
+$("#showQR").addEventListener("click", () => { history.pushState(null, "", location.pathname + location.search); route(); });
+addEventListener("popstate", route);
 $("#toConnect").addEventListener("click", () => { location.hash = "connect"; });
 
 /* QR */
@@ -2508,13 +2510,13 @@ function qr(el, text) {
 }
 let offline = false;
 function drawQR() {
-  qr($("#qrSmall"), offline ? vcard : CONFIG.cardUrl);
+  qr($("#qrSmall"), offline ? vcard : connectUrl);
   $("#scanline").textContent = offline ? "Scan to save my contact — no signal needed" : "Scan to connect with " + CONFIG.short;
   $("#offBtn").textContent = offline ? "Back to the regular QR" : "No signal? Offline QR";
 }
 drawQR();
 function zoom() {
-  qr($("#qrBig"), offline ? vcard : CONFIG.cardUrl);
+  qr($("#qrBig"), offline ? vcard : connectUrl);
   $("#zName").textContent = full; $("#zLabel").textContent = offline ? "Saves my contact, no signal needed" : "Scan with your camera";
   $("#zoom").classList.add("on"); $("#zClose").focus();
 }
@@ -2590,7 +2592,7 @@ $("#tcMic").addEventListener("click", e => {
 });
 $("#tcGo").addEventListener("click", () => {
   const to = $("#tcTo").value.trim(); if (!to) { $("#tcMsg").textContent = "Add a number or email first."; return; }
-  const body = `Hi, it's ${CONFIG.short}${CONFIG.company ? " with " + CONFIG.company : ""}. Here's my card — tap to save my contact: ${CONFIG.cardUrl}`;
+  const body = `Hi, it's ${CONFIG.short}${CONFIG.company ? " with " + CONFIG.company : ""}. Here's my card — tap to save my contact: ${connectUrl}`;
   if (to.includes("@")) location.href = "mailto:" + to + "?subject=" + encodeURIComponent(full + "'s contact card") + "&body=" + encodeURIComponent(body);
   else location.href = "sms:" + to.replace(/[^\d+]/g, "") + "?&body=" + encodeURIComponent(body);
   $("#tcMsg").textContent = "Your message app should open with your card link ready — hit send.";
